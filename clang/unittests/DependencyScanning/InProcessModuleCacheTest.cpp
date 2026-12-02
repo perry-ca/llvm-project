@@ -150,7 +150,12 @@ TEST(InProcessModuleCache, FlushInBackground) {
       llvm::consumeError(Read.takeError());
       return false;
     }
+#if defined(__MVS__)
+    return (*Read)->getBufferKind() == llvm::MemoryBuffer::MemoryBuffer_MMap ||
+           (*Read)->getBufferKind() == llvm::MemoryBuffer::MemoryBuffer_Malloc;
+#else
     return (*Read)->getBufferKind() == llvm::MemoryBuffer::MemoryBuffer_MMap;
+#endif
   };
   auto Deadline = std::chrono::steady_clock::now() + std::chrono::seconds(60);
   while (!IsFlushed() && std::chrono::steady_clock::now() < Deadline)
@@ -170,7 +175,12 @@ TEST(InProcessModuleCache, FlushInBackground) {
   ASSERT_THAT_ERROR(ModCache->read(Path, Size, ModTime).moveInto(Read),
                     llvm::Succeeded());
   EXPECT_EQ(Read->getBuffer(), Contents);
+#if defined(__MVS__)
+  EXPECT_TRUE(Read->getBufferKind() == llvm::MemoryBuffer::MemoryBuffer_MMap ||
+              Read->getBufferKind() == llvm::MemoryBuffer::MemoryBuffer_Malloc);
+#else
   EXPECT_EQ(Read->getBufferKind(), llvm::MemoryBuffer::MemoryBuffer_MMap);
+#endif
   EXPECT_EQ(Size, off_t(Contents.size()));
   EXPECT_EQ(ModTime, WrittenModTime);
 

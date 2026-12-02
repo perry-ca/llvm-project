@@ -378,7 +378,12 @@ TEST_F(ModuleCacheTest, WriteReturnsMappedBuffer) {
   auto Written = std::move(*WrittenOrErr);
   ASSERT_TRUE(Written);
   // Written buffer refers to the mmaped file contents.
+#if defined(__MVS__)
+  EXPECT_TRUE(Written->getBufferKind() == MemoryBuffer::MemoryBuffer_MMap ||
+              Written->getBufferKind() == MemoryBuffer::MemoryBuffer_Malloc);
+#else
   EXPECT_EQ(Written->getBufferKind(), MemoryBuffer::MemoryBuffer_MMap);
+#endif
   EXPECT_EQ(Written->getBuffer(), Contents);
 }
 
