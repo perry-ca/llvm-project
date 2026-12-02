@@ -226,7 +226,8 @@ class GoogleTest(TestFormat):
 
         found_failed_test = False
 
-        with open(test.gtest_json_file, encoding="utf-8") as f:
+        encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
+        with open(test.gtest_json_file, encoding=encoding, errors="replace") as f:
             jf = json.load(f)
 
             if use_shuffle:
@@ -301,7 +302,8 @@ class GoogleTest(TestFormat):
             has_failure_in_shard = False
 
             # Load json file to retrieve results.
-            with open(test.gtest_json_file, encoding="utf-8") as f:
+            encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
+            with open(test.gtest_json_file, encoding=encoding, errors="replace") as f:
                 try:
                     testsuites = json.load(f)["testsuites"]
                 except json.JSONDecodeError as e:
