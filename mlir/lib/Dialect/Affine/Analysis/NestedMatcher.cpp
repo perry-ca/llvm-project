@@ -18,7 +18,7 @@ using namespace mlir;
 using namespace mlir::affine;
 
 llvm::BumpPtrAllocator *&NestedMatch::allocator() {
-  thread_local llvm::BumpPtrAllocator *allocator = nullptr;
+  static LLVM_THREAD_LOCAL llvm::BumpPtrAllocator *allocator = nullptr;
   return allocator;
 }
 
@@ -35,7 +35,7 @@ NestedMatch NestedMatch::build(Operation *operation,
 }
 
 llvm::BumpPtrAllocator *&NestedPattern::allocator() {
-  thread_local llvm::BumpPtrAllocator *allocator = nullptr;
+  static LLVM_THREAD_LOCAL llvm::BumpPtrAllocator *allocator = nullptr;
   return allocator;
 }
 

@@ -10,6 +10,8 @@
 //
 //===----------------------------------------------------------------------===//
 
+#include "llvm/Support/Compiler.h"
+
 #include "level_zero/ze_api.h"
 #include <cassert>
 #include <cstring>
@@ -79,8 +81,8 @@ static ze_driver_handle_t getDriver(uint32_t idx = 0) {
   driver_type.flags = ZE_INIT_DRIVER_TYPE_FLAG_GPU;
   driver_type.pNext = nullptr;
   uint32_t driverCount{0};
-  thread_local static std::vector<ze_driver_handle_t> drivers;
-  thread_local static bool isDriverInitialised{false};
+  static LLVM_THREAD_LOCAL std::vector<ze_driver_handle_t> drivers;
+  static LLVM_THREAD_LOCAL bool isDriverInitialised{false};
   if (isDriverInitialised && idx < drivers.size())
     return drivers[idx];
   L0_SAFE_CALL(zeInitDrivers(&driverCount, nullptr, &driver_type));
@@ -98,9 +100,9 @@ static ze_driver_handle_t getDriver(uint32_t idx = 0) {
 
 static ze_device_handle_t getDevice(const uint32_t driverIdx = 0,
                                     const int32_t devIdx = 0) {
-  thread_local static ze_device_handle_t l0Device;
-  thread_local int32_t currDevIdx{-1};
-  thread_local uint32_t currDriverIdx{0};
+  static LLVM_THREAD_LOCAL ze_device_handle_t l0Device;
+  static LLVM_THREAD_LOCAL int32_t currDevIdx{-1};
+  static LLVM_THREAD_LOCAL uint32_t currDriverIdx{0};
   if (currDriverIdx == driverIdx && currDevIdx == devIdx)
     return l0Device;
   auto driver = getDriver(driverIdx);
@@ -120,8 +122,8 @@ static ze_device_handle_t getDevice(const uint32_t driverIdx = 0,
 
 // Returns the default L0 context of the defult driver.
 static ze_context_handle_t getContext(ze_driver_handle_t driver) {
-  thread_local static ze_context_handle_t context;
-  thread_local static bool isContextInitialised{false};
+  static LLVM_THREAD_LOCAL ze_context_handle_t context;
+  static LLVM_THREAD_LOCAL bool isContextInitialised{false};
   if (isContextInitialised)
     return context;
   ze_context_desc_t ctxtDesc = {ZE_STRUCTURE_TYPE_CONTEXT_DESC, nullptr, 0};
@@ -346,12 +348,12 @@ struct DynamicEventPool {
 };
 
 static L0RTContextWrapper &getRtContext() {
-  thread_local static L0RTContextWrapper rtContext(0);
+  static LLVM_THREAD_LOCAL L0RTContextWrapper rtContext(0);
   return rtContext;
 }
 
 static DynamicEventPool &getDynamicEventPool() {
-  thread_local static DynamicEventPool dynEventPool{&getRtContext()};
+  static LLVM_THREAD_LOCAL DynamicEventPool dynEventPool{&getRtContext()};
   return dynEventPool;
 }
 

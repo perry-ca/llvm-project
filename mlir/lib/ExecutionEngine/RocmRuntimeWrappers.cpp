@@ -18,6 +18,8 @@
 
 #include "mlir/ExecutionEngine/CRunnerUtils.h"
 
+#include "llvm/Support/Compiler.h"
+
 #include "hip/hip_runtime.h"
 
 #ifdef _WIN32
@@ -36,7 +38,7 @@
     fprintf(stderr, "'%s' failed with '%s'\n", #expr, name);                   \
   }(expr)
 
-thread_local static int32_t defaultDevice = 0;
+static LLVM_THREAD_LOCAL int32_t defaultDevice = 0;
 
 extern "C" MLIR_ROCM_WRAPPERS_EXPORT hipModule_t
 mgpuModuleLoad(void *data, size_t /*gpuBlobSize*/) {

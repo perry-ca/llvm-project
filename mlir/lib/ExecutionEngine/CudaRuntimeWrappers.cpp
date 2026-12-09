@@ -14,6 +14,8 @@
 
 #include "mlir/ExecutionEngine/CRunnerUtils.h"
 
+#include "llvm/Support/Compiler.h"
+
 #include <cstdio>
 
 #include "cuda.h"
@@ -54,7 +56,7 @@
     }                                                                          \
   }
 
-thread_local static int32_t defaultDevice = 0;
+static LLVM_THREAD_LOCAL int32_t defaultDevice = 0;
 
 /// Helper method that checks environment value for debugging.
 static bool isDebugEnabled() {

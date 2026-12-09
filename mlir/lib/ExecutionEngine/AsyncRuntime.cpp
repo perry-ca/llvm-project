@@ -27,6 +27,7 @@
 #endif
 
 #include "llvm/ADT/StringMap.h"
+#include "llvm/Support/Compiler.h"
 #include "llvm/Support/ThreadPool.h"
 
 using namespace mlir::runtime;
@@ -470,7 +471,7 @@ extern "C" int64_t mlirAsyncRuntimGetNumWorkerThreads() {
 //===----------------------------------------------------------------------===//
 
 extern "C" void mlirAsyncRuntimePrintCurrentThreadId() {
-  static thread_local std::thread::id thisId = std::this_thread::get_id();
+  static LLVM_THREAD_LOCAL std::thread::id thisId = std::this_thread::get_id();
   std::cout << "Current thread id: " << thisId << '\n';
 }
 
