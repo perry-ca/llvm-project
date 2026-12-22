@@ -1,18 +1,18 @@
 /// Test this without pch.
-// RUN: %clang_cc1 -triple=x86_64-unknown-linux -include %S/pragma-redefine-extname.h %s -verify -emit-llvm -o - | FileCheck %s
+// RUN: %clang_cc1 -triple=x86_64-unknown-linux -source-date-epoch 1613676318 -include %S/pragma-redefine-extname.h %s -verify -emit-llvm -o - | FileCheck %s
 
 /// Test with pch.
-// RUN: %clang_cc1 -triple=x86_64-unknown-linux -x c-header -emit-pch -o %t %S/pragma-redefine-extname.h
-// RUN: %clang_cc1 -triple=x86_64-unknown-linux -include-pch %t %s -verify -emit-llvm -o - | FileCheck %s
+// RUN: %clang_cc1 -triple=x86_64-unknown-linux -source-date-epoch 1613676318 -x c-header -emit-pch -o %t %S/pragma-redefine-extname.h
+// RUN: %clang_cc1 -triple=x86_64-unknown-linux -source-date-epoch 1613676318 -include-pch %t %s -verify -emit-llvm -o - | FileCheck %s
 
 /// Compile it a few times to check that the PCH file is deterministic.
-// RUN: %clang_cc1 -triple=x86_64-unknown-linux -x c-header -emit-pch -o %t.cmp %S/pragma-redefine-extname.h
+// RUN: %clang_cc1 -triple=x86_64-unknown-linux -source-date-epoch 1613676318 -x c-header -emit-pch -o %t.cmp %S/pragma-redefine-extname.h
 // RUN: diff %t %t.cmp >/dev/null
-// RUN: %clang_cc1 -triple=x86_64-unknown-linux -x c-header -emit-pch -o %t.cmp %S/pragma-redefine-extname.h
+// RUN: %clang_cc1 -triple=x86_64-unknown-linux -source-date-epoch 1613676318 -x c-header -emit-pch -o %t.cmp %S/pragma-redefine-extname.h
 // RUN: diff %t %t.cmp >/dev/null
-// RUN: %clang_cc1 -triple=x86_64-unknown-linux -x c-header -emit-pch -o %t.cmp %S/pragma-redefine-extname.h
+// RUN: %clang_cc1 -triple=x86_64-unknown-linux -source-date-epoch 1613676318 -x c-header -emit-pch -o %t.cmp %S/pragma-redefine-extname.h
 // RUN: diff %t %t.cmp >/dev/null
-// RUN: %clang_cc1 -triple=x86_64-unknown-linux -x c-header -emit-pch -o %t.cmp %S/pragma-redefine-extname.h
+// RUN: %clang_cc1 -triple=x86_64-unknown-linux -source-date-epoch 1613676318 -x c-header -emit-pch -o %t.cmp %S/pragma-redefine-extname.h
 // RUN: diff %t %t.cmp >/dev/null
 
 // CHECK: define dso_local void @redeffunc2_ext
