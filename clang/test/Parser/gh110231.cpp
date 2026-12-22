@@ -1,4 +1,7 @@
 // RUN: seq 100 | xargs -Ifoo %clang_cc1 -std=c++20 -fsyntax-only -verify %s
+// UNSUPPORTED: system-zos
+// z/OS does not have a seq command
+
 // expected-no-diagnostics
 // This is a regression test for a non-deterministic stack-overflow.
 
